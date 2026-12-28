@@ -74,7 +74,7 @@ class BrukernotifikasjonServiceTest : FellesTestOppsett() {
 
         brukernotifikasjonRepository
             .findBrukernotifikasjonDbRecordByOppgaveSendtIsNullAndFerdigIsFalse()
-            .shouldHaveSize(1)[0]
+            .shouldHaveSize(1)
     }
 
     @Test
