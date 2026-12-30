@@ -21,4 +21,4 @@ aiven-kafka:
 
 elector.path: dont_look_for_leader
 nais.cluster: localhost
-spinnsyn-frontend.url: https://localhost
+spinnsyn-frontend.url: https://www.ekstern.dev.nav.no/syk/sykepenger
