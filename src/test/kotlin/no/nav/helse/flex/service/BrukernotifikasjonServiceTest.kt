@@ -10,9 +10,10 @@ import no.nav.helse.flex.domene.VedtakStatus
 import no.nav.helse.flex.objectMapper
 import no.nav.helse.flex.ventPåRecords
 import no.nav.tms.varsel.action.EksternKanal
+import no.nav.tms.varsel.action.InaktiverVarsel
+import no.nav.tms.varsel.action.OpprettVarsel
 import no.nav.tms.varsel.action.Sensitivitet
 import no.nav.tms.varsel.action.Varseltype
-import no.nav.tms.varsel.builder.VarselActionBuilder
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.MethodOrderer
@@ -189,7 +190,7 @@ class BrukernotifikasjonServiceTest : FellesTestOppsett() {
         oppgave.ident shouldBe "11111111111"
         oppgave.sensitivitet shouldBe Sensitivitet.High
         oppgave.tekster.first().tekst shouldBe "Du har fått svar på søknaden om sykepenger - se vedtaket"
-        oppgave.link shouldBe "https://localhost"
+        oppgave.link shouldBe "https://www.ekstern.dev.nav.no/syk/sykepenger"
         oppgave.eksternVarsling.shouldNotBeNull()
         oppgave.eksternVarsling!!.prefererteKanaler shouldBe listOf(EksternKanal.SMS)
         oppgave.eksternVarsling!!.smsVarslingstekst shouldBe "Hei! Du har fått et vedtak fra Nav. " +
@@ -241,6 +242,6 @@ class BrukernotifikasjonServiceTest : FellesTestOppsett() {
     }
 }
 
-fun String.tilOpprettVarselInstance(): VarselActionBuilder.OpprettVarselInstance = objectMapper.readValue(this)
+fun String.tilOpprettVarselInstance(): OpprettVarsel = objectMapper.readValue(this)
 
-fun String.tilInaktiverVarselInstance(): VarselActionBuilder.InaktiverVarselInstance = objectMapper.readValue(this)
+fun String.tilInaktiverVarselInstance(): InaktiverVarsel = objectMapper.readValue(this)

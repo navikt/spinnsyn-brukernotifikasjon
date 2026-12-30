@@ -85,12 +85,10 @@ class BrukernotifikasjonService(
                     )
                 aktivFremTil = null
                 link = spinnsynFrontendUrl
-                eksternVarsling =
-
-                    EksternVarslingBestilling(
-                        prefererteKanaler = listOf(EksternKanal.SMS),
-                        smsVarslingstekst = "Hei! Du har fått et vedtak fra Nav. Logg inn på Nav for å se svaret. Vennlig hilsen Nav",
-                    )
+                eksternVarsling {
+                    preferertKanal = EksternKanal.SMS
+                    smsVarslingstekst = "Hei! Du har fått et vedtak fra Nav. Logg inn på Nav for å se svaret. Vennlig hilsen Nav"
+                }
             }
 
         kafkaProducer.send(ProducerRecord(nyttVarselTopic, varselID, opprettVarsel)).get()
